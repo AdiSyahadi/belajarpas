@@ -173,7 +173,7 @@ function drawScorePanel(
   drawComicBox(ctx, 72, startY, 936, 370, 32, '#FFFFFF');
   ctx.fillStyle = INK;
   ctx.font = '700 34px "Fredoka", "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('KOMPOSISI SKOR 8 PANEL', 116, startY + 72);
+  ctx.fillText('SKOR GAYA BELAJAR', 116, startY + 72);
 
   breakdown.forEach((item, idx) => {
     const rowY = startY + 132 + idx * 82;
@@ -206,7 +206,7 @@ function drawTipsAndFooter(
   drawComicBox(ctx, 72, 1348, 936, 286, 32, '#FFFFFF');
   ctx.fillStyle = INK;
   ctx.font = '700 32px "Fredoka", "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('TIPS ANDALAN HARI INI', 116, 1414);
+  ctx.fillText('CARA BELAJAR PALING COCOK', 116, 1414);
 
   ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
   let y = 1470;
@@ -217,7 +217,7 @@ function drawTipsAndFooter(
   drawComicBox(ctx, 72, 1676, 936, 168, 30, YELLOW);
   ctx.fillStyle = INK;
   ctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('Cek detail hasil & tes gaya belajarmu di:', 116, 1742);
+  ctx.fillText('Cari tahu gaya belajarmu juga di:', 116, 1742);
   ctx.font = '700 34px "Fredoka", "Plus Jakarta Sans", sans-serif';
   ctx.fillText(shortUrl, 116, 1802);
 }
@@ -240,12 +240,12 @@ export function renderStoryCardCanvas(
   drawComicBox(ctx, 72, 76, 936, 112, 24, YELLOW, 10);
   ctx.fillStyle = INK;
   ctx.font = '700 36px "Fredoka", "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('BELAJARPAS WRAPPED • EDISI KOMIK', 116, 146);
+  ctx.fillText('BELAJARPAS • KUIS GAYA BELAJAR', 116, 146);
 
   drawComicBox(ctx, 72, 232, 936, 660, 36, mood.bg);
   ctx.fillStyle = INK;
   ctx.font = '700 34px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(`PLOT TWIST UNTUK ${userName.toUpperCase().slice(0, 20)}!`, 116, 308);
+  ctx.fillText(`HASIL KUIS ${userName.toUpperCase().slice(0, 22)}`, 116, 308);
   ctx.font = '700 76px "Fredoka", "Plus Jakarta Sans", sans-serif';
   ctx.fillText(`TIPE ${primaryProfile.title.toUpperCase()}`, 116, 404);
 
@@ -275,9 +275,9 @@ export async function generateStoryCardPng(
   }
   const canvas = renderStoryCardCanvas(userName, result, shortUrl);
   const blob = await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Gagal membuat gambar PNG.'))), 'image/png');
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Gagal membuat gambar kartu.'))), 'image/png');
   });
-  return new File([blob], `belajarpas-wrapped-${result.primaryStyle}.png`, {
+  return new File([blob], `belajarpas-hasil-${result.primaryStyle}.png`, {
     type: 'image/png',
   });
 }

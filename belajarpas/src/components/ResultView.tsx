@@ -136,14 +136,14 @@ export function ResultView({
         )}
       </section>
 
-      <ShareStoryBar userName={userName} result={result} />
       <ScoreBreakdown items={breakdown} />
       <TipsCard profile={primaryProfile} />
+      <ShareStoryBar userName={userName} result={result} />
 
       <div className="actions-row result-actions">
         <button
           type="button"
-          className="btn btn-primary"
+          className="btn btn-secondary"
           onClick={() => {
             triggerTapFeedback('tap');
             onRestart();

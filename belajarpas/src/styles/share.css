@@ -34,16 +34,17 @@
 
 .share-stage {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 22px;
   align-items: center;
   margin-top: 14px;
+  min-width: 0;
 }
 
 .story-mini {
   aspect-ratio: 9 / 16;
   width: 100%;
-  max-width: 200px;
+  max-width: 190px;
   border: var(--border-ink);
   border-radius: var(--radius-md);
   box-shadow: 4px 4px 0 var(--comic-ink);
@@ -72,7 +73,7 @@
   border-radius: 6px;
   padding: 3px 6px;
   font-family: var(--font-display);
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   font-weight: 700;
   text-align: center;
 }
@@ -80,8 +81,8 @@
 .story-mini-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 0.95rem;
-  line-height: 1.15;
+  font-size: 0.9rem;
+  line-height: 1.2;
   text-align: center;
 }
 
@@ -91,7 +92,7 @@
   border: 2px solid var(--comic-ink);
   border-radius: 8px;
   padding: 6px 8px;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.3;
   text-align: center;
@@ -102,15 +103,33 @@
   color: var(--comic-yellow);
   border-radius: 6px;
   padding: 4px 6px;
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 700;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .share-controls {
   display: grid;
+  gap: 14px;
+  min-width: 0;
+  width: 100%;
+}
+
+.share-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--comic-ink-soft);
+}
+
+.share-btn-stack {
+  display: grid;
   gap: 10px;
   min-width: 0;
+}
+
+.share-btn-stack > .btn {
+  width: 100%;
 }
 
 .share-btn-grid {
@@ -126,28 +145,25 @@
 }
 
 .share-status {
-  margin: 4px 0 0;
-  padding: 10px 12px;
+  margin: 0;
+  padding: 12px 14px;
   border-radius: var(--radius-sm);
   border: 2px solid var(--comic-ink);
   background-color: var(--comic-paper);
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.86rem;
+  font-weight: 600;
   color: var(--comic-ink);
 }
 
 @media (max-width: 680px) {
   .share-stage {
     grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
     justify-items: center;
   }
 
   .story-mini {
-    max-width: 176px;
-  }
-
-  .share-controls {
-    width: 100%;
+    max-width: 170px;
   }
 
   .share-btn-grid {

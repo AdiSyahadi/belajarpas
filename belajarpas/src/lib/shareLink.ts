@@ -90,10 +90,9 @@ export function buildWhatsAppShareUrl(
 ): string {
   const { title, wrappedTitle } = result.primaryProfile;
   const text = [
-    `Plot twist! Hasil BelajarPas Wrapped aku (${userName}):`,
-    `Tipe ${title} — "${wrappedTitle}"!`,
+    `Ternyata gaya belajarku (${userName}) itu tipe ${title} — "${wrappedTitle}"!`,
     '',
-    `Lihat detail hasilku & cek gaya belajarmu (cuma 8 soal):`,
+    `Lihat hasil lengkapku & coba cek gaya belajarmu juga di sini:`,
     shareUrl,
   ].join('\n');
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
@@ -108,26 +107,4 @@ export function downloadPngFile(file: File): void {
   link.click();
   document.body.removeChild(link);
   window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-}
-
-export async function shareStoryFile(
-  file: File,
-  userName: string,
-  result: QuizResult,
-  shareUrl: string
-): Promise<'shared' | 'downloaded'> {
-  const { title, wrappedTitle } = result.primaryProfile;
-  const shareData: ShareData = {
-    files: [file],
-    title: `BelajarPas Wrapped — ${userName}`,
-    text: `Plot twist! Aku tipe ${title} ("${wrappedTitle}"). Cek detail & ikut kuisnya di ${shareUrl}`,
-  };
-
-  if (typeof navigator !== 'undefined' && navigator.canShare?.({ files: [file] })) {
-    await navigator.share(shareData);
-    return 'shared';
-  }
-
-  downloadPngFile(file);
-  return 'downloaded';
 }

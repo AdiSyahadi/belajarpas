@@ -2,18 +2,17 @@
 
 ## 1. ACTIVE RUNTIME
 - **Active Branch**: `main`
-- **Current Head**: Commit `e250e2a`
-- **Safety Checkpoint**: Commit `e250e2a`
-- **Active Ticket**: `BELAJARPAS-3A-WRAPPED-SHARE`
-- **Status**: `VERIFYING_WRAPPED_SHARE`
+- **Current Head**: Commit `2a49574`
+- **Safety Checkpoint**: Commit `2a49574`
+- **Active Ticket**: `BELAJARPAS-3A-UX-SHARE-FIX`
+- **Status**: `VERIFYING_UX_AND_COPY_FIX`
 - **Touchpoint Whitelist** (Max 8 files):
-  - `belajarpas/src/data/quizData.ts`
-  - `belajarpas/src/lib/shareLink.ts`
   - `belajarpas/src/lib/storyCard.ts`
-  - `belajarpas/src/styles/share.css`
+  - `belajarpas/src/lib/shareLink.ts`
   - `belajarpas/src/components/ShareStoryBar.tsx`
   - `belajarpas/src/components/ResultView.tsx`
-  - `belajarpas/src/App.tsx`
+  - `belajarpas/src/styles/share.css`
+  - `belajarpas/src/App.render.test.tsx`
   - `TASK_STATE.md`
 
 ---
@@ -28,14 +27,14 @@
 ---
 
 ## 3. DISCRETE STEP LEDGER
-- [x] Add Wrapped titles/quotes (`quizData.ts`) + query-param share URL engine (`shareLink.ts` + tests).
-- [x] Build client-side `1080x1920` comic-strip Story Card PNG generator (`storyCard.ts`).
-- [x] Build `ShareStoryBar`, shared-view mode (`?share=1`), and mobile-safe styles (`share.css`).
-- [ ] Run typecheck, unit/DOM tests, build, staged audits, and push to GitHub Pages.
+- [x] Fix ResultView UX hierarchy: Hero -> Score -> 4 Tips -> Share Card -> Restart.
+- [x] Remove raw developer jargon ("Wrapped", "9:16 PNG HD") from UI & generated Story Card PNG.
+- [x] Replace misleading Web Share API button with reliable "Simpan Kartu untuk Story" + WA + Copy Link.
+- [ ] Run typecheck, unit/DOM tests, build, staged audits, and push fix to GitHub Pages.
 
 ---
 
 ## 4. SPRINT COMPACTED ARCHIVE
-- `c0db0e4` — Deployed BelajarPas 3A v1 (8-question quiz, dummy lead form, results + GitHub Pages CI).
-- `a031ee2` — Redesigned BelajarPas 3A in minimalist Tahilalats-inspired comic-strip UI + `comic-strip-ui` skill.
-- `8f7492d` / `e250e2a` — Added `mobile-ui-craft` skill, touch micro-interactions, and fixed mobile grid blowout.
+- `c0db0e4` / `a031ee2` — BelajarPas 3A v1 + Tahilalats-inspired comic-strip UI redesign.
+- `8f7492d` / `e250e2a` — Mobile-first touch craft skill, thumb-zone dock, and grid blowout fix.
+- `2a49574` — Added 9:16 comic Story Card PNG generator and shareable detail URL (`?share=1`).

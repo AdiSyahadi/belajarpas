@@ -7,7 +7,7 @@ import { QuizQuestionView } from './components/QuizQuestionView';
 import { LeadForm } from './components/LeadForm';
 import { ResultView } from './components/ResultView';
 
-describe('BelajarPas comic-strip, mobile & Wrapped share DOM contracts', () => {
+describe('BelajarPas comic-strip, mobile & share DOM contracts', () => {
   it('renders 4-panel swipeable comic intro with swipe hint and accessible mascot', () => {
     const html = renderToStaticMarkup(<QuizIntro onStart={() => undefined} />);
     expect(html).toContain('Mulai Kuis Sekarang');
@@ -52,7 +52,7 @@ describe('BelajarPas comic-strip, mobile & Wrapped share DOM contracts', () => {
     expect(html).toContain('Catatan mode demo');
   });
 
-  it('renders Wrapped nickname, 9:16 Story Share bar, and 4 tip panels on result screen', () => {
+  it('orders ResultView logically: Hero -> Score -> Tips -> Share Story (no developer jargon)', () => {
     const answers: QuizAnswers = {
       1: 'auditori',
       2: 'auditori',
@@ -72,12 +72,19 @@ describe('BelajarPas comic-strip, mobile & Wrapped share DOM contracts', () => {
         onRestart={() => undefined}
       />
     );
-    expect(html).toContain('Halo, Raka Pratama!');
-    expect(html).toContain('Si Mode Podcast &amp; Diskusi');
-    expect(html).toContain('Bagikan ke IG / WA Story');
+    const heroIdx = html.indexOf('result-heading');
+    const scoreIdx = html.indexOf('breakdown-heading');
+    const tipsIdx = html.indexOf('tips-heading');
+    const shareIdx = html.indexOf('share-heading');
+    expect(heroIdx).toBeGreaterThan(-1);
+    expect(scoreIdx).toBeGreaterThan(heroIdx);
+    expect(tipsIdx).toBeGreaterThan(scoreIdx);
+    expect(shareIdx).toBeGreaterThan(tipsIdx);
+    expect(html).toContain('Simpan Kartu untuk Story');
     expect(html).toContain('Kirim ke WhatsApp');
-    expect(html).toContain('Salin Link Detail');
-    expect(html).toContain('TIP 04');
+    expect(html).toContain('Salin Tautan Hasil');
+    expect(html).not.toContain('WRAPPED');
+    expect(html).not.toContain('PNG HD');
   });
 
   it('renders shared-view banner without exposing email when opened from a friend link', () => {
