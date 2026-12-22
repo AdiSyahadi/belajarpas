@@ -7,7 +7,7 @@ import { QuizQuestionView } from './components/QuizQuestionView';
 import { LeadForm } from './components/LeadForm';
 import { ResultView } from './components/ResultView';
 
-describe('BelajarPas comic-strip & mobile-craft DOM contracts', () => {
+describe('BelajarPas comic-strip, mobile & Wrapped share DOM contracts', () => {
   it('renders 4-panel swipeable comic intro with swipe hint and accessible mascot', () => {
     const html = renderToStaticMarkup(<QuizIntro onStart={() => undefined} />);
     expect(html).toContain('Mulai Kuis Sekarang');
@@ -52,7 +52,7 @@ describe('BelajarPas comic-strip & mobile-craft DOM contracts', () => {
     expect(html).toContain('Catatan mode demo');
   });
 
-  it('renders personalized comic result with score breakdown and 4 tip panels', () => {
+  it('renders Wrapped nickname, 9:16 Story Share bar, and 4 tip panels on result screen', () => {
     const answers: QuizAnswers = {
       1: 'auditori',
       2: 'auditori',
@@ -73,9 +73,36 @@ describe('BelajarPas comic-strip & mobile-craft DOM contracts', () => {
       />
     );
     expect(html).toContain('Halo, Raka Pratama!');
-    expect(html).toContain('Gaya Belajarmu: Auditori');
-    expect(html).toContain('63%');
-    expect(html).toContain('TIP 01');
+    expect(html).toContain('Si Mode Podcast &amp; Diskusi');
+    expect(html).toContain('Bagikan ke IG / WA Story');
+    expect(html).toContain('Kirim ke WhatsApp');
+    expect(html).toContain('Salin Link Detail');
     expect(html).toContain('TIP 04');
+  });
+
+  it('renders shared-view banner without exposing email when opened from a friend link', () => {
+    const answers: QuizAnswers = {
+      1: 'kinestetik',
+      2: 'kinestetik',
+      3: 'kinestetik',
+      4: 'kinestetik',
+      5: 'kinestetik',
+      6: 'visual',
+      7: 'visual',
+      8: 'auditori',
+    };
+    const result = calculateQuizResult(answers, QUIZ_QUESTIONS);
+    const html = renderToStaticMarkup(
+      <ResultView
+        userName="Nadia"
+        userEmail=""
+        result={result}
+        isSharedView
+        onRestart={() => undefined}
+      />
+    );
+    expect(html).toContain('detail hasil BelajarPas milik <strong>Nadia</strong>');
+    expect(html).toContain('Cek Gaya Belajarku (8 Soal)');
+    expect(html).not.toContain('Ringkasan demo disiapkan untuk');
   });
 });

@@ -16,6 +16,8 @@ export interface QuizQuestion {
 export interface LearningStyleProfile {
   readonly style: LearningStyle;
   readonly title: string;
+  readonly wrappedTitle: string;
+  readonly wrappedQuote: string;
   readonly tagline: string;
   readonly summary: string;
   readonly strengths: readonly string[];
@@ -206,6 +208,8 @@ export const LEARNING_PROFILES: Record<LearningStyle, LearningStyleProfile> = {
   visual: {
     style: 'visual',
     title: 'Visual',
+    wrappedTitle: 'Si Tukang Stabilo & Mind-Map',
+    wrappedQuote: 'Kalau catatan nggak rapi dan berwarna, otak auto buffering.',
     tagline: 'Cepat menangkap pola lewat gambar, struktur, dan tata letak.',
     summary:
       'Kamu paling mudah memahami dan mengingat pelajaran ketika informasi disusun secara terstruktur—seperti diagram, tabel perbandingan, mind map, atau catatan berkode warna.',
@@ -224,6 +228,8 @@ export const LEARNING_PROFILES: Record<LearningStyle, LearningStyleProfile> = {
   auditori: {
     style: 'auditori',
     title: 'Auditori',
+    wrappedTitle: 'Si Mode Podcast & Diskusi',
+    wrappedQuote: 'Dengerin 1 kali sambil ngobrol lebih nempel daripada baca 5 kali.',
     tagline: 'Paling tajam saat mendengar, berdiskusi, dan menjelaskan ulang.',
     summary:
       'Otakmu memproses informasi paling efektif lewat bunyi, ritme kalimat, dan percakapan. Penjelasan lisan yang runtut sering jauh lebih membekas daripada sekadar membaca diam.',
@@ -242,6 +248,8 @@ export const LEARNING_PROFILES: Record<LearningStyle, LearningStyleProfile> = {
   kinestetik: {
     style: 'kinestetik',
     title: 'Kinestetik',
+    wrappedTitle: 'Si Langsung Praktik Anti-Wacana',
+    wrappedQuote: 'Teori kelamaan bikin ngantuk—kasih latihan langsung gas!',
     tagline: 'Paling paham lewat praktik langsung, simulasi, dan eksplorasi nyata.',
     summary:
       'Kamu belajar paling cepat saat terlibat secara aktif—mengerjakan soal langsung, membuat prototipe, bereksperimen, atau mengaitkan teori dengan situasi nyata.',

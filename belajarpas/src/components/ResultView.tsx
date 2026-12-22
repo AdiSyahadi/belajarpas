@@ -1,14 +1,42 @@
-import { useState } from 'react';
 import { LEARNING_PROFILES, type LearningStyleProfile } from '../data/quizData';
 import { triggerTapFeedback } from '../lib/haptics';
 import type { QuizResult, StyleScoreItem } from '../lib/scoring';
 import { ComicMascot } from './ComicMascot';
+import { ShareStoryBar } from './ShareStoryBar';
 
 interface ResultViewProps {
   readonly userName: string;
   readonly userEmail: string;
   readonly result: QuizResult;
+  readonly isSharedView?: boolean;
   readonly onRestart: () => void;
+}
+
+function SharedResultBanner({
+  userName,
+  onStartOwnQuiz,
+}: {
+  readonly userName: string;
+  readonly onStartOwnQuiz: () => void;
+}) {
+  return (
+    <aside className="shared-banner" aria-label="Tautan hasil teman">
+      <p className="shared-banner-copy">
+        Kamu sedang melihat detail hasil BelajarPas milik <strong>{userName}</strong>.
+        Penasaran gaya belajarmu sendiri?
+      </p>
+      <button
+        type="button"
+        className="btn btn-secondary"
+        onClick={() => {
+          triggerTapFeedback('tap');
+          onStartOwnQuiz();
+        }}
+      >
+        Cek Gaya Belajarku (8 Soal)
+      </button>
+    </aside>
+  );
 }
 
 function ScoreBreakdown({ items }: { readonly items: readonly StyleScoreItem[] }) {
@@ -16,7 +44,7 @@ function ScoreBreakdown({ items }: { readonly items: readonly StyleScoreItem[] }
     <article className="comic-panel" aria-labelledby="breakdown-heading">
       <p className="panel-tag">Panel Skor</p>
       <h2 id="breakdown-heading" className="section-title">
-        Komposisi 3 gaya belajarmu
+        Komposisi 3 gaya belajar
       </h2>
       <div className="breakdown-list">
         {items.map((item) => (
@@ -62,23 +90,20 @@ function TipsCard({ profile }: { readonly profile: LearningStyleProfile }) {
   );
 }
 
-export function ResultView({ userName, userEmail, result, onRestart }: ResultViewProps) {
-  const [copied, setCopied] = useState(false);
+export function ResultView({
+  userName,
+  userEmail,
+  result,
+  isSharedView = false,
+  onRestart,
+}: ResultViewProps) {
   const { primaryProfile, isCombined, tiedStyles, breakdown } = result;
   const tiedLabels = tiedStyles.map((s) => LEARNING_PROFILES[s].title).join(' & ');
 
-  function handleCopySummary() {
-    const summaryText = `Hasil Kuis BelajarPas (${userName}): Gaya Belajar ${primaryProfile.title} — ${primaryProfile.tagline}`;
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(summaryText).catch(() => undefined);
-    }
-    triggerTapFeedback('success');
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2500);
-  }
-
   return (
     <div className="result-stack panel-enter">
+      {isSharedView && <SharedResultBanner userName={userName} onStartOwnQuiz={onRestart} />}
+
       <section
         className={`comic-panel result-hero--${primaryProfile.style}`}
         aria-labelledby="result-heading"
@@ -86,10 +111,13 @@ export function ResultView({ userName, userEmail, result, onRestart }: ResultVie
         <div className="dialog-stage">
           <ComicMascot mood={primaryProfile.style} size={114} />
           <div className="speech-bubble">
-            <p className="result-greeting">Halo, {userName}!</p>
+            <p className="result-greeting">
+              {isSharedView ? `Profil Gaya Belajar ${userName}` : `Halo, ${userName}!`}
+            </p>
             <h1 id="result-heading" className="display-title">
               Gaya Belajarmu: {primaryProfile.title}
             </h1>
+            <p className="wrapped-badge">&ldquo;{primaryProfile.wrappedTitle}&rdquo;</p>
             <p className="lead-copy">{primaryProfile.summary}</p>
           </div>
         </div>
@@ -101,18 +129,18 @@ export function ResultView({ userName, userEmail, result, onRestart }: ResultVie
             bisa memadukan tips keduanya.
           </p>
         )}
-        <p className="result-email-note">
-          Ringkasan demo disiapkan untuk: <strong>{userEmail}</strong>
-        </p>
+        {!isSharedView && userEmail && (
+          <p className="result-email-note">
+            Ringkasan demo disiapkan untuk: <strong>{userEmail}</strong>
+          </p>
+        )}
       </section>
 
+      <ShareStoryBar userName={userName} result={result} />
       <ScoreBreakdown items={breakdown} />
       <TipsCard profile={primaryProfile} />
 
       <div className="actions-row result-actions">
-        <button type="button" className="btn btn-secondary" onClick={handleCopySummary}>
-          {copied ? 'Ringkasan Disalin' : 'Salin Ringkasan Hasil'}
-        </button>
         <button
           type="button"
           className="btn btn-primary"
@@ -121,7 +149,7 @@ export function ResultView({ userName, userEmail, result, onRestart }: ResultVie
             onRestart();
           }}
         >
-          Ulangi Kuis dari Awal
+          {isSharedView ? 'Ikut Kuis 8 Pertanyaan Sekarang' : 'Ulangi Kuis dari Awal'}
         </button>
       </div>
     </div>

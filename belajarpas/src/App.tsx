@@ -2,12 +2,24 @@ import { useEffect, useState } from 'react';
 import { QUIZ_QUESTIONS, type LearningStyle } from './data/quizData';
 import { prefersReducedMotion } from './lib/haptics';
 import { calculateQuizResult, type QuizAnswers } from './lib/scoring';
+import { parseSharedResult, type SharedQuizPayload } from './lib/shareLink';
 import { QuizIntro } from './components/QuizIntro';
 import { QuizQuestionView } from './components/QuizQuestionView';
 import { LeadForm } from './components/LeadForm';
 import { ResultView } from './components/ResultView';
 
 type AppStep = 'intro' | 'quiz' | 'lead' | 'result';
+
+function readInitialSharedPayload(): SharedQuizPayload | null {
+  if (typeof window === 'undefined') return null;
+  return parseSharedResult(window.location.search);
+}
+
+function clearShareQueryParam(): void {
+  if (typeof window === 'undefined' || !window.location.search) return;
+  const cleanUrl = `${window.location.origin}${window.location.pathname}`;
+  window.history.replaceState({}, '', cleanUrl);
+}
 
 function AppHeader({ onGoHome }: { readonly onGoHome: () => void }) {
   return (
@@ -33,6 +45,7 @@ interface StageProps {
   readonly currentIndex: number;
   readonly answers: QuizAnswers;
   readonly lead: { readonly name: string; readonly email: string };
+  readonly sharedPayload: SharedQuizPayload | null;
   readonly onStart: () => void;
   readonly onSelect: (style: LearningStyle) => void;
   readonly onBackQuestion: () => void;
@@ -68,6 +81,17 @@ function QuizStage(props: StageProps) {
       />
     );
   }
+  if (props.sharedPayload) {
+    return (
+      <ResultView
+        userName={props.sharedPayload.userName}
+        userEmail=""
+        result={props.sharedPayload.result}
+        isSharedView
+        onRestart={props.onRestart}
+      />
+    );
+  }
   const result = calculateQuizResult(props.answers, QUIZ_QUESTIONS);
   return (
     <ResultView
@@ -80,7 +104,10 @@ function QuizStage(props: StageProps) {
 }
 
 export function App() {
-  const [step, setStep] = useState<AppStep>('intro');
+  const [sharedPayload, setSharedPayload] = useState<SharedQuizPayload | null>(
+    readInitialSharedPayload
+  );
+  const [step, setStep] = useState<AppStep>(() => (sharedPayload ? 'result' : 'intro'));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswers>({});
   const [lead, setLead] = useState({ name: '', email: '' });
@@ -91,6 +118,8 @@ export function App() {
   }, [step, currentIndex]);
 
   const handleRestart = () => {
+    clearShareQueryParam();
+    setSharedPayload(null);
     setAnswers({});
     setCurrentIndex(0);
     setLead({ name: '', email: '' });
@@ -99,13 +128,14 @@ export function App() {
 
   return (
     <div className="app-shell">
-      <AppHeader onGoHome={() => setStep('intro')} />
+      <AppHeader onGoHome={handleRestart} />
       <main className={step === 'intro' ? 'main-stage' : 'main-stage main-stage--narrow'}>
         <QuizStage
           step={step}
           currentIndex={currentIndex}
           answers={answers}
           lead={lead}
+          sharedPayload={sharedPayload}
           onStart={() => setStep('quiz')}
           onSelect={(style) => setAnswers((prev) => ({ ...prev, [currentQuestionId]: style }))}
           onBackQuestion={() => (currentIndex > 0 ? setCurrentIndex((i) => i - 1) : setStep('intro'))}
