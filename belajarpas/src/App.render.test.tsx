@@ -2,19 +2,24 @@ import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { QUIZ_QUESTIONS } from './data/quizData';
 import { calculateQuizResult, type QuizAnswers } from './lib/scoring';
-import { QuizIntro } from './components/QuizIntro';
+import { LandingPage } from './components/LandingPage';
 import { QuizQuestionView } from './components/QuizQuestionView';
 import { LeadForm } from './components/LeadForm';
 import { ResultView } from './components/ResultView';
 
-describe('BelajarPas comic-strip, mobile & share DOM contracts', () => {
-  it('renders 4-panel swipeable comic intro with swipe hint and accessible mascot', () => {
-    const html = renderToStaticMarkup(<QuizIntro onStart={() => undefined} />);
-    expect(html).toContain('Mulai Kuis Sekarang');
-    expect(html).toContain('swipe-hint');
+describe('BelajarPas 3B+ Landing Page & 3A Quiz DOM contracts', () => {
+  it('renders complete 3B+ landing page sections: Hero, Pain 4-panel, Benefits, 3 Styles, How It Works, Closing CTA', () => {
+    const html = renderToStaticMarkup(<LandingPage onStartQuiz={() => undefined} />);
+    expect(html).toContain('Sudah belajar berjam-jam, kok tetap lupa pas ujian?');
     expect(html).toContain('PANEL 01');
     expect(html).toContain('PANEL 04');
-    expect(html).toContain('aria-hidden="true"');
+    expect(html).toContain('Manfaat BelajarPas');
+    expect(html).toContain('3 Profil Gaya Belajar');
+    expect(html).toContain('LANGKAH 01');
+    expect(html).toContain('LANGKAH 03');
+    expect(html).toContain('Cek Gaya Belajarku Sekarang — Gratis');
+    expect(html).toContain('Mulai Kuis 8 Pertanyaan →');
+    expect(html).toContain('swipe-hint');
   });
 
   it('renders mobile thumb-zone dock, GPU scaleX progress, and checkmark on selected option', () => {

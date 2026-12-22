@@ -1,27 +1,39 @@
 import { useEffect, useState } from 'react';
 import { QUIZ_QUESTIONS, type LearningStyle } from './data/quizData';
-import { prefersReducedMotion } from './lib/haptics';
+import { prefersReducedMotion, triggerTapFeedback } from './lib/haptics';
 import { calculateQuizResult, type QuizAnswers } from './lib/scoring';
 import { parseSharedResult, type SharedQuizPayload } from './lib/shareLink';
-import { QuizIntro } from './components/QuizIntro';
+import { LandingPage } from './components/LandingPage';
 import { QuizQuestionView } from './components/QuizQuestionView';
 import { LeadForm } from './components/LeadForm';
 import { ResultView } from './components/ResultView';
 
-type AppStep = 'intro' | 'quiz' | 'lead' | 'result';
+type AppStep = 'landing' | 'quiz' | 'lead' | 'result';
 
-function readInitialSharedPayload(): SharedQuizPayload | null {
-  if (typeof window === 'undefined') return null;
-  return parseSharedResult(window.location.search);
+function readInitialRoute(): { step: AppStep; shared: SharedQuizPayload | null } {
+  if (typeof window === 'undefined') return { step: 'landing', shared: null };
+  const shared = parseSharedResult(window.location.search);
+  if (shared) return { step: 'result', shared };
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('mode') === 'quiz') return { step: 'quiz', shared: null };
+  return { step: 'landing', shared: null };
 }
 
-function clearShareQueryParam(): void {
+function clearQueryParams(): void {
   if (typeof window === 'undefined' || !window.location.search) return;
   const cleanUrl = `${window.location.origin}${window.location.pathname}`;
   window.history.replaceState({}, '', cleanUrl);
 }
 
-function AppHeader({ onGoHome }: { readonly onGoHome: () => void }) {
+function AppHeader({
+  step,
+  onGoHome,
+  onStartQuiz,
+}: {
+  readonly step: AppStep;
+  readonly onGoHome: () => void;
+  readonly onStartQuiz: () => void;
+}) {
   return (
     <header className="topbar">
       <div className="topbar-inner">
@@ -34,7 +46,20 @@ function AppHeader({ onGoHome }: { readonly onGoHome: () => void }) {
             <span className="brand-sub"> — Kuis Gaya Belajar</span>
           </span>
         </button>
-        <span className="topbar-stamp tabular-nums">EDISI 8 PANEL • DEMO</span>
+        {step === 'landing' ? (
+          <button
+            type="button"
+            className="btn btn-secondary topbar-cta"
+            onClick={() => {
+              triggerTapFeedback('tap');
+              onStartQuiz();
+            }}
+          >
+            Mulai Kuis
+          </button>
+        ) : (
+          <span className="topbar-stamp tabular-nums">EDISI 8 PANEL • DEMO</span>
+        )}
       </div>
     </header>
   );
@@ -57,7 +82,7 @@ interface StageProps {
 
 function QuizStage(props: StageProps) {
   const question = QUIZ_QUESTIONS[props.currentIndex];
-  if (props.step === 'intro') return <QuizIntro onStart={props.onStart} />;
+  if (props.step === 'landing') return <LandingPage onStartQuiz={props.onStart} />;
   if (props.step === 'quiz') {
     return (
       <QuizQuestionView
@@ -104,10 +129,9 @@ function QuizStage(props: StageProps) {
 }
 
 export function App() {
-  const [sharedPayload, setSharedPayload] = useState<SharedQuizPayload | null>(
-    readInitialSharedPayload
-  );
-  const [step, setStep] = useState<AppStep>(() => (sharedPayload ? 'result' : 'intro'));
+  const [initial] = useState(readInitialRoute);
+  const [sharedPayload, setSharedPayload] = useState<SharedQuizPayload | null>(initial.shared);
+  const [step, setStep] = useState<AppStep>(initial.step);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswers>({});
   const [lead, setLead] = useState({ name: '', email: '' });
@@ -117,28 +141,34 @@ export function App() {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }, [step, currentIndex]);
 
-  const handleRestart = () => {
-    clearShareQueryParam();
+  const resetQuizState = (nextStep: AppStep) => {
+    clearQueryParams();
     setSharedPayload(null);
     setAnswers({});
     setCurrentIndex(0);
     setLead({ name: '', email: '' });
-    setStep('intro');
+    setStep(nextStep);
   };
 
   return (
     <div className="app-shell">
-      <AppHeader onGoHome={handleRestart} />
-      <main className={step === 'intro' ? 'main-stage' : 'main-stage main-stage--narrow'}>
+      <AppHeader
+        step={step}
+        onGoHome={() => resetQuizState('landing')}
+        onStartQuiz={() => resetQuizState('quiz')}
+      />
+      <main className={step === 'landing' ? 'main-stage' : 'main-stage main-stage--narrow'}>
         <QuizStage
           step={step}
           currentIndex={currentIndex}
           answers={answers}
           lead={lead}
           sharedPayload={sharedPayload}
-          onStart={() => setStep('quiz')}
+          onStart={() => resetQuizState('quiz')}
           onSelect={(style) => setAnswers((prev) => ({ ...prev, [currentQuestionId]: style }))}
-          onBackQuestion={() => (currentIndex > 0 ? setCurrentIndex((i) => i - 1) : setStep('intro'))}
+          onBackQuestion={() =>
+            currentIndex > 0 ? setCurrentIndex((i) => i - 1) : setStep('landing')
+          }
           onNextQuestion={() =>
             currentIndex < QUIZ_QUESTIONS.length - 1 ? setCurrentIndex((i) => i + 1) : setStep('lead')
           }
@@ -147,11 +177,11 @@ export function App() {
             setLead({ name, email });
             setStep('result');
           }}
-          onRestart={handleRestart}
+          onRestart={() => resetQuizState('quiz')}
         />
       </main>
       <footer className="footer-bar">
-        BelajarPas — Komik Strip Kuis Gaya Belajar (Mode Demo SMA &amp; Mahasiswa).
+        BelajarPas — Kuis Gaya Belajar untuk Siswa SMA &amp; Mahasiswa (Mode Demo).
       </footer>
     </div>
   );
