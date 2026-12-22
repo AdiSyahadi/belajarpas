@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { LEARNING_PROFILES, type LearningStyleProfile } from '../data/quizData';
+import { triggerTapFeedback } from '../lib/haptics';
 import type { QuizResult, StyleScoreItem } from '../lib/scoring';
 import { ComicMascot } from './ComicMascot';
 
@@ -71,12 +72,13 @@ export function ResultView({ userName, userEmail, result, onRestart }: ResultVie
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(summaryText).catch(() => undefined);
     }
+    triggerTapFeedback('success');
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2500);
   }
 
   return (
-    <div className="result-stack">
+    <div className="result-stack panel-enter">
       <section
         className={`comic-panel result-hero--${primaryProfile.style}`}
         aria-labelledby="result-heading"
@@ -107,11 +109,18 @@ export function ResultView({ userName, userEmail, result, onRestart }: ResultVie
       <ScoreBreakdown items={breakdown} />
       <TipsCard profile={primaryProfile} />
 
-      <div className="actions-row">
+      <div className="actions-row result-actions">
         <button type="button" className="btn btn-secondary" onClick={handleCopySummary}>
           {copied ? 'Ringkasan Disalin' : 'Salin Ringkasan Hasil'}
         </button>
-        <button type="button" className="btn btn-primary" onClick={onRestart}>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => {
+            triggerTapFeedback('tap');
+            onRestart();
+          }}
+        >
           Ulangi Kuis dari Awal
         </button>
       </div>

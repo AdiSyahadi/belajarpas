@@ -4,7 +4,7 @@
 
 ## 1. Project Scope & Deliverables
 - **Product**: **BelajarPas — Kuis Gaya Belajar** (fiktif, target siswa SMA & mahasiswa).
-- **Visual Direction (Active)**: **Indonesian Minimalist Comic-Strip UI** terinspirasi gaya komik strip **Tahilalats** (4-panel slice-of-life, karakter vektor minimalis bermata titik ekspresi *deadpan* 100% orisinal, warna flat pop kontras tinggi, garis tinta hitam tebal `3px`, hard shadow tanpa blur, balon dialog bersih, dan tipografi rounded yang ramah pelajar).
+- **Visual Direction (Active)**: **Indonesian Minimalist Comic-Strip UI** terinspirasi gaya komik strip **Tahilalats** (4-panel slice-of-life, karakter vektor minimalis bermata titik ekspresi *deadpan* 100% orisinal, warna flat pop kontras tinggi, garis tinta hitam tebal `3px`, hard shadow tanpa blur, balon dialog bersih, dan tipografi rounded yang ramah pelajar) dengan standar **Mobile-First Touch Craft** (thumb-zone sticky action bar, micro-interactions 60fps, zero sticky-hover bug, safe-area inset, dan anti-zoom iOS `16px`).
 - **Phase 1 (Current — Bagian 3A, Wajib, 35%)**: Mini quiz web app di `belajarpas/` (live di GitHub Pages `https://adisyahadi.github.io/belajarpas/`):
   1. **8 pertanyaan** gaya belajar (Visual / Auditori / Kinestetik), interaktif & ringan.
   2. **Formulir dummy nama & email** yang diisi *sebelum* hasil ditampilkan (tanpa login, tanpa database real).
@@ -15,11 +15,12 @@
 ## 2. Active Workspace Rules & Skills
 - **Rules**:
   - `.agents/rules/belajarpas-spec.md` — Kontrak produk, alur kuis, privasi, orisinalitas ilustrasi, dan batas lingkup tes.
-  - `.agents/rules/ui-craft-and-qa.md` — Standar desain komik strip anti-AI-slop, kontras/aksesibilitas, modularitas, dan Visual QA dual-viewport.
+  - `.agents/rules/ui-craft-and-qa.md` — Standar desain komik strip anti-AI-slop, mobile touch ergonomics, aksesibilitas, modularitas, dan Visual QA dual-viewport.
 - **Mandatory Skills for UI Work**:
-  - `comic-strip-ui` (`.agents/skills/comic-strip-ui/SKILL.md`) — Sistem desain, token warna flat pop, balon dialog, panel 4-kotak, dan maskot vektor orisinal bergaya komik strip ala Tahilalats.
+  - `comic-strip-ui` (`.agents/skills/comic-strip-ui/SKILL.md`) — Sistem desain komik strip ala Tahilalats, balon dialog, panel 4-kotak, dan maskot vektor orisinal.
+  - `mobile-ui-craft` (`.agents/skills/mobile-ui-craft/SKILL.md`) — Standar mobile web UI proper: thumb-zone ergonomis, target sentuh `>= 48px`, micro-interactions 60fps GPU-only, proteksi sticky-hover, safe-area inset, dan swipeable comic strip.
   - `frontend-design` — Disiplin craft UI, ritme visual, dan larangan AI slop.
-  - `visual-qa-oracle` (`1440×900` desktop & `390×844` mobile) — Verifikasi layout & hard-shadow overflow safety sebelum menyatakan UI selesai.
+  - `visual-qa-oracle` (`1440×900` desktop & `390×844` mobile) — Verifikasi layout & overflow safety sebelum menyatakan UI selesai.
 
 ## 3. Mandatory Verification Gates
 Jalankan gate berikut sebelum commit / melapor selesai:

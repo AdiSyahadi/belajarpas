@@ -1,4 +1,5 @@
-import type { LearningStyle, QuizQuestion } from '../data/quizData';
+import type { LearningStyle, QuizOption, QuizQuestion } from '../data/quizData';
+import { triggerTapFeedback } from '../lib/haptics';
 import { ComicMascot } from './ComicMascot';
 
 interface QuizQuestionViewProps {
@@ -28,15 +29,15 @@ function ProgressHeader({
   readonly stepNumber: number;
   readonly totalQuestions: number;
 }) {
-  const progressPercent = Math.round((stepNumber / totalQuestions) * 100);
+  const progressRatio = stepNumber / totalQuestions;
+  const progressPercent = Math.round(progressRatio * 100);
   const padded = String(stepNumber).padStart(2, '0');
   const paddedTotal = String(totalQuestions).padStart(2, '0');
   return (
     <div className="progress-header">
       <div className="progress-meta tabular-nums">
         <span>
-          PANEL <strong>{padded}</strong> / <strong>{paddedTotal}</strong> — Pertanyaan{' '}
-          <strong>{stepNumber}</strong> dari <strong>{totalQuestions}</strong>
+          PANEL <strong>{padded}</strong> / <strong>{paddedTotal}</strong>
         </span>
         <span>{progressPercent}%</span>
       </div>
@@ -48,8 +49,45 @@ function ProgressHeader({
         aria-valuemax={totalQuestions}
         aria-label="Progres kuis gaya belajar"
       >
-        <div className="progress-fill" style={{ width: `${progressPercent}%` }} />
+        <div
+          className="progress-fill"
+          style={{ transform: `scaleX(${progressRatio})` }}
+        />
       </div>
+    </div>
+  );
+}
+
+function OptionList({
+  options,
+  selectedStyle,
+  onSelect,
+}: {
+  readonly options: readonly [QuizOption, QuizOption, QuizOption];
+  readonly selectedStyle: LearningStyle | undefined;
+  readonly onSelect: (style: LearningStyle) => void;
+}) {
+  return (
+    <div className="options-stack" role="radiogroup" aria-labelledby="question-heading">
+      {options.map((option, idx) => {
+        const isSelected = selectedStyle === option.style;
+        return (
+          <button
+            key={option.id}
+            type="button"
+            role="radio"
+            aria-checked={isSelected}
+            className={`option-card${isSelected ? ' option-card--selected' : ''}`}
+            onClick={() => {
+              triggerTapFeedback('select');
+              onSelect(option.style);
+            }}
+          >
+            <span className="option-letter">{isSelected ? '✓' : OPTION_LETTERS[idx]}</span>
+            <span>{option.label}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -68,52 +106,48 @@ export function QuizQuestionView({
   const mascotMood = currentIndex < 4 ? 'confused' : 'thinking';
 
   return (
-    <section className="comic-panel" aria-labelledby="question-heading">
-      <ProgressHeader stepNumber={stepNumber} totalQuestions={totalQuestions} />
-
-      <div className="dialog-stage">
-        <ComicMascot mood={mascotMood} size={108} />
-        <div className="speech-bubble speech-bubble--tinted">
-          <SpeechTail />
-          <p className="panel-tag">{question.context}</p>
-          <h1 id="question-heading" className="section-title">
-            {question.prompt}
-          </h1>
+    <div className="quiz-panel-stage">
+      <section key={question.id} className="comic-panel panel-enter" aria-labelledby="question-heading">
+        <ProgressHeader stepNumber={stepNumber} totalQuestions={totalQuestions} />
+        <div className="dialog-stage">
+          <ComicMascot mood={mascotMood} size={108} />
+          <div className="speech-bubble speech-bubble--tinted">
+            <SpeechTail />
+            <p className="panel-tag">{question.context}</p>
+            <h1 id="question-heading" className="section-title">
+              {question.prompt}
+            </h1>
+          </div>
         </div>
-      </div>
-
-      <div className="options-stack" role="radiogroup" aria-labelledby="question-heading">
-        {question.options.map((option, idx) => {
-          const isSelected = selectedStyle === option.style;
-          return (
-            <button
-              key={option.id}
-              type="button"
-              role="radio"
-              aria-checked={isSelected}
-              className={`option-card${isSelected ? ' option-card--selected' : ''}`}
-              onClick={() => onSelect(option.style)}
-            >
-              <span className="option-letter">{OPTION_LETTERS[idx]}</span>
-              <span>{option.label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="actions-row">
-        <button type="button" className="btn btn-secondary" onClick={onBack}>
-          {currentIndex === 0 ? 'Kembali ke Awal' : 'Sebelumnya'}
-        </button>
-        <button
-          type="button"
-          className="btn btn-primary"
-          disabled={!selectedStyle}
-          onClick={onNext}
-        >
-          {isLastQuestion ? 'Buka Amplop Hasil' : 'Panel Berikutnya'}
-        </button>
-      </div>
-    </section>
+        <OptionList
+          options={question.options}
+          selectedStyle={selectedStyle}
+          onSelect={onSelect}
+        />
+        <div className="actions-row quiz-actions-dock">
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => {
+              triggerTapFeedback('tap');
+              onBack();
+            }}
+          >
+            {currentIndex === 0 ? 'Awal' : 'Sebelumnya'}
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={!selectedStyle}
+            onClick={() => {
+              triggerTapFeedback(isLastQuestion ? 'success' : 'tap');
+              onNext();
+            }}
+          >
+            {isLastQuestion ? 'Buka Amplop Hasil' : 'Panel Berikutnya'}
+          </button>
+        </div>
+      </section>
+    </div>
   );
 }

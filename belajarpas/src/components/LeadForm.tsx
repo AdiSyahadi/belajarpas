@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { triggerTapFeedback } from '../lib/haptics';
 import { validateLeadForm } from '../lib/scoring';
 import { ComicMascot } from './ComicMascot';
 
@@ -80,14 +81,16 @@ export function LeadForm({ initialName, initialEmail, onBack, onSubmit }: LeadFo
     const validation = validateLeadForm(name, email);
     if (!validation.valid) {
       setErrors(validation.errors);
+      triggerTapFeedback('tap');
       return;
     }
     setErrors({});
+    triggerTapFeedback('success');
     onSubmit(name.trim(), email.trim());
   }
 
   return (
-    <section className="comic-panel" aria-labelledby="lead-heading">
+    <section className="comic-panel panel-enter" aria-labelledby="lead-heading">
       <LeadFormIntro />
       <form onSubmit={handleSubmit} noValidate>
         <div className="form-stack">
@@ -114,8 +117,15 @@ export function LeadForm({ initialName, initialEmail, onBack, onSubmit }: LeadFo
             onChange={setEmail}
           />
         </div>
-        <div className="actions-row">
-          <button type="button" className="btn btn-secondary" onClick={onBack}>
+        <div className="actions-row form-actions">
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => {
+              triggerTapFeedback('tap');
+              onBack();
+            }}
+          >
             Ubah Jawaban
           </button>
           <button type="submit" className="btn btn-primary">

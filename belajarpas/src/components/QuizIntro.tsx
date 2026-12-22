@@ -1,4 +1,5 @@
 import { ComicMascot, type MascotMood } from './ComicMascot';
+import { triggerTapFeedback } from '../lib/haptics';
 
 interface QuizIntroProps {
   readonly onStart: () => void;
@@ -40,21 +41,29 @@ const INTRO_STRIP: readonly StripPanel[] = [
 
 function FourPanelStrip() {
   return (
-    <div className="strip-grid" aria-label="Komik strip pengantar BelajarPas">
-      {INTRO_STRIP.map((panel) => (
-        <article key={panel.code} className={`strip-cell strip-cell--${panel.tone}`}>
-          <span className="strip-num tabular-nums">{panel.code}</span>
-          <ComicMascot mood={panel.mood} size={92} />
-          <p className="strip-caption">{panel.caption}</p>
-        </article>
-      ))}
+    <div>
+      <p className="swipe-hint">Geser ke kiri untuk baca 4 panel →</p>
+      <div className="strip-grid" aria-label="Komik strip pengantar BelajarPas">
+        {INTRO_STRIP.map((panel) => (
+          <article key={panel.code} className={`strip-cell strip-cell--${panel.tone}`}>
+            <span className="strip-num tabular-nums">{panel.code}</span>
+            <ComicMascot mood={panel.mood} size={92} />
+            <p className="strip-caption">{panel.caption}</p>
+          </article>
+        ))}
+      </div>
     </div>
   );
 }
 
 export function QuizIntro({ onStart }: QuizIntroProps) {
+  function handleStart() {
+    triggerTapFeedback('tap');
+    onStart();
+  }
+
   return (
-    <section className="intro-layout" aria-labelledby="intro-heading">
+    <section className="intro-layout panel-enter" aria-labelledby="intro-heading">
       <div className="intro-hero">
         <div>
           <p className="panel-tag">Edisi SMA &amp; Mahasiswa</p>
@@ -66,7 +75,7 @@ export function QuizIntro({ onStart }: QuizIntroProps) {
             Visual, Auditori, atau Kinestetik—lengkap dengan tips praktis yang
             bisa langsung dicoba hari ini.
           </p>
-          <button type="button" className="btn btn-primary" onClick={onStart}>
+          <button type="button" className="btn btn-primary" onClick={handleStart}>
             Mulai Kuis Sekarang
           </button>
           <div className="meta-strip">

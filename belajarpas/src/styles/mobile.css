@@ -1,0 +1,206 @@
+/* GPU-only micro-interactions (<= 240ms) & mobile touch ergonomics */
+@keyframes panelPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes badgePop {
+  0% {
+    transform: scale(0.84);
+  }
+  60% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.panel-enter {
+  animation: panelPop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tactile active feedback for touch & mouse */
+.brand-mark:active {
+  transform: scale(0.96);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px) scale(0.985);
+  box-shadow: var(--shadow-pressed);
+}
+
+.option-card:active {
+  transform: translate(2px, 2px) scale(0.99);
+  box-shadow: var(--shadow-pressed);
+}
+
+/* Desktop fine-pointer hover only (eliminates mobile sticky-hover bug) */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--comic-yellow-hover);
+    transform: translate(1px, 1px);
+    box-shadow: 3px 3px 0 var(--comic-ink);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--comic-muted);
+    transform: translate(1px, 1px);
+    box-shadow: 3px 3px 0 var(--comic-ink);
+  }
+
+  .option-card:hover:not(.option-card--selected) {
+    background-color: var(--comic-muted);
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 var(--comic-ink);
+  }
+}
+
+@media (max-width: 900px) {
+  .strip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile-First Thumb Zone & Swipeable Strip (<= 680px) */
+@media (max-width: 680px) {
+  .topbar-inner {
+    padding: 8px 16px;
+  }
+
+  .brand-sub,
+  .topbar-stamp {
+    display: none;
+  }
+
+  .main-stage {
+    padding: 18px 18px 36px;
+  }
+
+  .intro-hero {
+    grid-template-columns: 1fr;
+    padding: 20px 18px;
+    gap: 16px;
+  }
+
+  .intro-hero .mascot-box {
+    display: none;
+  }
+
+  .intro-hero .btn-primary {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .swipe-hint {
+    display: block;
+  }
+
+  .strip-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 6px 12px 2px;
+    scrollbar-width: none;
+  }
+
+  .strip-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .strip-cell {
+    scroll-snap-align: start;
+  }
+
+  .comic-panel {
+    padding: 18px 16px;
+  }
+
+  .quiz-panel-stage {
+    padding-bottom: 92px;
+  }
+
+  .dialog-stage {
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    margin-bottom: 18px;
+  }
+
+  .dialog-stage .mascot-box svg {
+    width: 74px;
+    height: 74px;
+  }
+
+  .speech-bubble {
+    padding: 14px 14px;
+    box-shadow: 3px 3px 0 var(--comic-ink);
+  }
+
+  .speech-tail {
+    top: 20px;
+  }
+
+  .quiz-actions-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    background-color: var(--comic-paper);
+    border-top: var(--border-ink);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .quiz-actions-dock .btn-secondary {
+    flex: 0 0 auto;
+    min-width: 112px;
+    padding: 12px 14px;
+  }
+
+  .quiz-actions-dock .btn-primary {
+    flex: 1 1 auto;
+    min-height: 50px;
+  }
+
+  .tips-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions .btn,
+  .result-actions .btn {
+    width: 100%;
+    min-height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-enter,
+  .option-card--selected .option-letter {
+    animation: none;
+  }
+
+  .btn,
+  .option-card,
+  .progress-fill,
+  .brand-mark {
+    transition: none;
+  }
+
+  .strip-grid {
+    scroll-snap-type: none;
+  }
+}

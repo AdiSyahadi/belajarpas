@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { QUIZ_QUESTIONS, type LearningStyle } from './data/quizData';
+import { prefersReducedMotion } from './lib/haptics';
 import { calculateQuizResult, type QuizAnswers } from './lib/scoring';
 import { QuizIntro } from './components/QuizIntro';
 import { QuizQuestionView } from './components/QuizQuestionView';
@@ -84,6 +85,10 @@ export function App() {
   const [answers, setAnswers] = useState<QuizAnswers>({});
   const [lead, setLead] = useState({ name: '', email: '' });
   const currentQuestionId = QUIZ_QUESTIONS[currentIndex].id;
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }, [step, currentIndex]);
 
   const handleRestart = () => {
     setAnswers({});

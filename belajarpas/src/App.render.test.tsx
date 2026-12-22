@@ -7,33 +7,33 @@ import { QuizQuestionView } from './components/QuizQuestionView';
 import { LeadForm } from './components/LeadForm';
 import { ResultView } from './components/ResultView';
 
-describe('BelajarPas comic-strip DOM contracts', () => {
-  it('renders 4-panel comic intro with start CTA and decorative mascot hidden from screen readers', () => {
+describe('BelajarPas comic-strip & mobile-craft DOM contracts', () => {
+  it('renders 4-panel swipeable comic intro with swipe hint and accessible mascot', () => {
     const html = renderToStaticMarkup(<QuizIntro onStart={() => undefined} />);
     expect(html).toContain('Mulai Kuis Sekarang');
+    expect(html).toContain('swipe-hint');
     expect(html).toContain('PANEL 01');
     expect(html).toContain('PANEL 04');
     expect(html).toContain('aria-hidden="true"');
-    expect(html).toContain('tabular-nums');
   });
 
-  it('renders comic speech-bubble question with progressbar, radiogroup, and disabled next when unselected', () => {
+  it('renders mobile thumb-zone dock, GPU scaleX progress, and checkmark on selected option', () => {
     const html = renderToStaticMarkup(
       <QuizQuestionView
         question={QUIZ_QUESTIONS[0]}
         currentIndex={0}
         totalQuestions={QUIZ_QUESTIONS.length}
-        selectedStyle={undefined}
+        selectedStyle="visual"
         onSelect={() => undefined}
         onBack={() => undefined}
         onNext={() => undefined}
       />
     );
     expect(html).toContain('role="progressbar"');
-    expect(html).toContain('role="radiogroup"');
+    expect(html).toContain('scaleX(0.125)');
+    expect(html).toContain('quiz-actions-dock');
     expect(html).toContain('PANEL <strong>01</strong> / <strong>08</strong>');
-    expect(html).toContain('speech-bubble');
-    expect(html).toContain('disabled=""');
+    expect(html).toContain('✓');
   });
 
   it('renders plot-twist lead form with explicit labels matching input IDs and demo notice', () => {

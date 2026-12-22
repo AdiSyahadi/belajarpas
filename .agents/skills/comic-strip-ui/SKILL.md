@@ -11,7 +11,7 @@ description: >-
 
 # Comic-Strip Web UI (Minimalist Indonesian Webcomic Style)
 
-Use this skill alongside `frontend-design` and `visual-qa-oracle` whenever designing or restyling web interfaces in an Indonesian minimalist comic-strip aesthetic inspired by **Tahilalats** (Mindblowon-style deadpan humor and 4-panel pacing).
+Use this skill alongside `mobile-ui-craft`, `frontend-design`, and `visual-qa-oracle` whenever designing or restyling web interfaces in an Indonesian minimalist comic-strip aesthetic inspired by **Tahilalats** (Mindblowon-style deadpan humor and 4-panel pacing).
 
 > **Originality Rule**: Adopt the *visual grammar* (minimalist geometry, dot eyes, flat color fills, uniform ink lines, 4-panel comic pacing, deadpan Indonesian micro-copy). **Never** copy, trace, or impersonate copyrighted characters, logos, or existing comic strips.
 
