@@ -1,0 +1,22 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+build/
+.vite/
+.next/
+out/
+*.tsbuildinfo
+
+# Local Test Brief Documents (Never push to public GitHub)
+*.docx
+
+# Environment & Local Secrets
+.env
+.env.*
+!.env.example
+
+# Logs & OS Junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
