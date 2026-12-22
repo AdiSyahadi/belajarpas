@@ -40,8 +40,9 @@ Consult [mobile-checklist.md](./references/mobile-checklist.md) for the full CSS
 
 1. **GPU-Only Properties (`200ms–260ms`)**:
    - Animate **only** `transform` and `opacity` (e.g., comic panel entrance pop, selected badge snap, progress bar via `transform: scaleX(...)` instead of layout-thrashing `width`). Never exceed `300ms` for interactive feedback.
-2. **Horizontal Scroll-Snap Strips (Instagram/Webtoon Feel)**:
-   - On narrow viewports (`<= 680px`), present 4-panel storytelling strips as an overflow-safe horizontal snap carousel (`scroll-snap-type: x mandatory; grid-auto-columns: 82%`) with a peek of the next panel and a clear swipe hint, keeping the hero CTA above the fold.
+2. **Horizontal Scroll-Snap Strips (Instagram/Webtoon Feel — Zero Grid Blowout)**:
+   - On narrow viewports (`<= 680px`), present 4-panel storytelling strips using `display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; width: 100%; max-width: 100%;` with `flex: 0 0 80%; min-width: 0;` per panel so the next panel peeks cleanly from the right edge.
+   - **Critical CSS Grid Blowout Guard**: Whenever a horizontal scroll container lives inside a CSS Grid parent, ALWAYS set `grid-template-columns: minmax(0, 1fr)` on the grid parent AND `min-width: 0` on its children (`> *` and wrapper) — otherwise CSS Grid's default `min-width: auto` inflates the entire page to the sum of all horizontal panels and clips hero cards on mobile!
 3. **iOS Input Anti-Zoom & Auto Step Scroll**:
    - Force `font-size: max(16px, 1rem)` on all `<input>`, `<textarea>`, and `<select>` controls so iOS Safari never auto-zooms on focus.
    - Scroll smoothly back to top on step/question transitions so users immediately see the new panel without manual scrolling.

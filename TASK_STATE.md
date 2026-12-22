@@ -2,19 +2,16 @@
 
 ## 1. ACTIVE RUNTIME
 - **Active Branch**: `main`
-- **Current Head**: Commit `a031ee2`
-- **Safety Checkpoint**: Commit `a031ee2`
-- **Active Ticket**: `BELAJARPAS-3A-MOBILE-CRAFT`
-- **Status**: `VERIFYING_MOBILE_UPGRADE`
+- **Current Head**: Commit `8f7492d`
+- **Safety Checkpoint**: Commit `8f7492d`
+- **Active Ticket**: `BELAJARPAS-3A-MOBILE-FIX`
+- **Status**: `VERIFYING_MOBILE_GRID_FIX`
 - **Touchpoint Whitelist** (Max 8 files):
   - `.agents/skills/mobile-ui-craft/SKILL.md`
-  - `belajarpas/src/lib/haptics.ts`
-  - `belajarpas/src/styles/mobile.css`
-  - `belajarpas/src/styles/tokens.css`
   - `belajarpas/src/styles/components.css`
+  - `belajarpas/src/styles/mobile.css`
   - `belajarpas/src/components/QuizIntro.tsx`
-  - `belajarpas/src/components/QuizQuestionView.tsx`
-  - `belajarpas/src/App.tsx`
+  - `TASK_STATE.md`
 
 ---
 
@@ -28,13 +25,14 @@
 ---
 
 ## 3. DISCRETE STEP LEDGER
-- [x] Research Apple HIG, MD3, WCAG 2.2 mobile touch standards & micro-interactions.
-- [x] Create `.agents/skills/mobile-ui-craft/` and update `AGENTS.md` + `ui-craft-and-qa.md`.
-- [x] Implement mobile thumb-zone dock, sticky-hover guard, haptics, GPU motion, and swipeable strip.
-- [ ] Run typecheck, tests, build, staged audits, and push to GitHub Pages.
+- [x] Diagnose mobile horizontal clipping root cause (CSS Grid `min-width: auto` blowout from `grid-auto-columns` carousel).
+- [x] Fix grid ancestors (`minmax(0, 1fr)` + `min-width: 0`), switch mobile strip to `flex` 80%, tighten `390px` scale.
+- [x] Document anti-blowout rule in `.agents/skills/mobile-ui-craft/SKILL.md`.
+- [ ] Run typecheck, tests, build, staged audits, and push fix to GitHub Pages.
 
 ---
 
 ## 4. SPRINT COMPACTED ARCHIVE
 - `c0db0e4` — Deployed BelajarPas 3A v1 (8-question quiz, dummy lead form, results + GitHub Pages CI).
 - `a031ee2` — Redesigned BelajarPas 3A in minimalist Tahilalats-inspired comic-strip UI + `comic-strip-ui` skill.
+- `8f7492d` — Added `mobile-ui-craft` skill and mobile touch micro-interactions.

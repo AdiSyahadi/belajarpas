@@ -41,7 +41,7 @@ const INTRO_STRIP: readonly StripPanel[] = [
 
 function FourPanelStrip() {
   return (
-    <div>
+    <div className="strip-wrapper">
       <p className="swipe-hint">Geser ke kiri untuk baca 4 panel →</p>
       <div className="strip-grid" aria-label="Komik strip pengantar BelajarPas">
         {INTRO_STRIP.map((panel) => (
