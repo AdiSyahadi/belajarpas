@@ -1,4 +1,5 @@
 import type { LearningStyle, QuizQuestion } from '../data/quizData';
+import { ComicMascot } from './ComicMascot';
 
 interface QuizQuestionViewProps {
   readonly question: QuizQuestion;
@@ -12,6 +13,14 @@ interface QuizQuestionViewProps {
 
 const OPTION_LETTERS = ['A', 'B', 'C'] as const;
 
+function SpeechTail() {
+  return (
+    <svg className="speech-tail" viewBox="0 0 14 20" fill="none" aria-hidden="true">
+      <path d="M14 2 L2 10 L14 18" fill="#FFFFFF" stroke="#18181B" strokeWidth="3" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function ProgressHeader({
   stepNumber,
   totalQuestions,
@@ -20,11 +29,14 @@ function ProgressHeader({
   readonly totalQuestions: number;
 }) {
   const progressPercent = Math.round((stepNumber / totalQuestions) * 100);
+  const padded = String(stepNumber).padStart(2, '0');
+  const paddedTotal = String(totalQuestions).padStart(2, '0');
   return (
     <div className="progress-header">
       <div className="progress-meta tabular-nums">
         <span>
-          Pertanyaan <strong>{stepNumber}</strong> dari <strong>{totalQuestions}</strong>
+          PANEL <strong>{padded}</strong> / <strong>{paddedTotal}</strong> — Pertanyaan{' '}
+          <strong>{stepNumber}</strong> dari <strong>{totalQuestions}</strong>
         </span>
         <span>{progressPercent}%</span>
       </div>
@@ -53,15 +65,22 @@ export function QuizQuestionView({
 }: QuizQuestionViewProps) {
   const stepNumber = currentIndex + 1;
   const isLastQuestion = stepNumber === totalQuestions;
+  const mascotMood = currentIndex < 4 ? 'confused' : 'thinking';
 
   return (
-    <section className="surface-card" aria-labelledby="question-heading">
+    <section className="comic-panel" aria-labelledby="question-heading">
       <ProgressHeader stepNumber={stepNumber} totalQuestions={totalQuestions} />
 
-      <p className="eyebrow">{question.context}</p>
-      <h1 id="question-heading" className="section-title">
-        {question.prompt}
-      </h1>
+      <div className="dialog-stage">
+        <ComicMascot mood={mascotMood} size={108} />
+        <div className="speech-bubble speech-bubble--tinted">
+          <SpeechTail />
+          <p className="panel-tag">{question.context}</p>
+          <h1 id="question-heading" className="section-title">
+            {question.prompt}
+          </h1>
+        </div>
+      </div>
 
       <div className="options-stack" role="radiogroup" aria-labelledby="question-heading">
         {question.options.map((option, idx) => {
@@ -92,7 +111,7 @@ export function QuizQuestionView({
           disabled={!selectedStyle}
           onClick={onNext}
         >
-          {isLastQuestion ? 'Lanjut ke Formulir Hasil' : 'Pertanyaan Berikutnya'}
+          {isLastQuestion ? 'Buka Amplop Hasil' : 'Panel Berikutnya'}
         </button>
       </div>
     </section>

@@ -21,7 +21,7 @@ function AppHeader({ onGoHome }: { readonly onGoHome: () => void }) {
             <span className="brand-sub"> — Kuis Gaya Belajar</span>
           </span>
         </button>
-        <span className="brand-sub tabular-nums">8 Pertanyaan • Mode Demo</span>
+        <span className="topbar-stamp tabular-nums">EDISI 8 PANEL • DEMO</span>
       </div>
     </header>
   );
@@ -116,7 +116,7 @@ export function App() {
         />
       </main>
       <footer className="footer-bar">
-        BelajarPas — Produk demo fiktif untuk Kuis Gaya Belajar (SMA &amp; Mahasiswa).
+        BelajarPas — Komik Strip Kuis Gaya Belajar (Mode Demo SMA &amp; Mahasiswa).
       </footer>
     </div>
   );

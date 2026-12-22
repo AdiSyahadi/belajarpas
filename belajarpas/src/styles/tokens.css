@@ -1,28 +1,31 @@
 :root {
-  --bg-canvas: #faf7f2;
-  --bg-surface: #ffffff;
-  --bg-muted: #f3efe7;
-  --border-subtle: #e4ddd2;
-  --border-strong: #c9bfa9;
-  --ink-primary: #18222f;
-  --ink-secondary: #4a5565;
-  --ink-muted: #667085;
-  --accent-primary: #0f766e;
-  --accent-primary-hover: #0b5c56;
-  --accent-primary-soft: #e6f4f1;
-  --accent-amber: #b45309;
-  --accent-amber-soft: #fef3c7;
-  --accent-indigo: #3730a3;
-  --error-ink: #b42318;
-  --error-soft: #fef3f2;
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --comic-paper: #fffdf5;
+  --comic-surface: #ffffff;
+  --comic-muted: #f4efe1;
+  --comic-ink: #18181b;
+  --comic-ink-soft: #3f3f46;
+  --comic-yellow: #ffe156;
+  --comic-yellow-hover: #ffd426;
+  --comic-mint: #a7f3d0;
+  --comic-mint-bar: #0d9488;
+  --comic-periwinkle: #ddd6fe;
+  --comic-periwinkle-bar: #4f46e5;
+  --comic-peach: #fed7aa;
+  --comic-peach-bar: #d97706;
+  --comic-coral: #ff6b6b;
+  --comic-error-bg: #fee2e2;
+  --comic-error-ink: #991b1b;
+  --font-display: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --radius-sm: 8px;
-  --radius-md: 12px;
+  --border-ink: 3px solid var(--comic-ink);
+  --shadow-panel: 5px 5px 0 var(--comic-ink);
+  --shadow-btn: 4px 4px 0 var(--comic-ink);
+  --shadow-pressed: 2px 2px 0 var(--comic-ink);
+  --radius-sm: 10px;
+  --radius-md: 14px;
   --radius-lg: 18px;
-  --shadow-card: 0 1px 2px rgba(24, 34, 47, 0.05), 0 12px 32px -12px rgba(24, 34, 47, 0.08);
   --spine-wide: 1040px;
-  --spine-narrow: 720px;
+  --spine-narrow: 760px;
 }
 
 *,
@@ -36,10 +39,12 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: clip;
-  background-color: var(--bg-canvas);
-  color: var(--ink-primary);
+  background-color: var(--comic-paper);
+  background-image: radial-gradient(rgba(24, 24, 27, 0.08) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+  color: var(--comic-ink);
   font-family: var(--font-sans);
-  line-height: 1.6;
+  line-height: 1.58;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -57,19 +62,18 @@ body {
   position: sticky;
   top: 0;
   z-index: 20;
-  background-color: rgba(250, 247, 242, 0.92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--comic-yellow);
+  border-bottom: var(--border-ink);
 }
 
 .topbar-inner {
   max-width: var(--spine-wide);
   margin: 0 auto;
-  padding: 12px 20px;
+  padding: 10px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 
 .brand-mark {
@@ -78,37 +82,51 @@ body {
   gap: 10px;
   background: transparent;
   border: 0;
-  padding: 6px 4px;
+  padding: 4px;
   min-height: 44px;
   cursor: pointer;
-  color: var(--ink-primary);
+  color: var(--comic-ink);
   font-family: var(--font-sans);
   text-align: left;
 }
 
 .brand-badge {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-sm);
-  background-color: var(--accent-primary);
-  color: #ffffff;
+  background-color: var(--comic-surface);
+  border: var(--border-ink);
+  box-shadow: 2px 2px 0 var(--comic-ink);
+  color: var(--comic-ink);
   display: grid;
   place-items: center;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.15rem;
   flex-shrink: 0;
 }
 
 .brand-name {
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.2rem;
   letter-spacing: -0.01em;
 }
 
 .brand-sub {
-  font-size: 0.8125rem;
-  color: var(--ink-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--comic-ink);
+}
+
+.topbar-stamp {
+  background-color: var(--comic-surface);
+  border: 2.5px solid var(--comic-ink);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 var(--comic-ink);
 }
 
 .main-stage {
@@ -116,53 +134,64 @@ body {
   width: 100%;
   max-width: var(--spine-wide);
   margin: 0 auto;
-  padding: 36px 20px 56px;
+  padding: 32px 22px 56px;
 }
 
 .main-stage--narrow {
   max-width: var(--spine-narrow);
 }
 
-.eyebrow {
+.panel-tag {
+  display: inline-block;
   margin: 0 0 12px;
-  font-size: 0.8125rem;
+  padding: 4px 11px;
+  border: 2.5px solid var(--comic-ink);
+  border-radius: 8px;
+  background-color: var(--comic-yellow);
+  box-shadow: 2px 2px 0 var(--comic-ink);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--accent-primary);
+  color: var(--comic-ink);
+}
+
+.panel-tag--coral {
+  background-color: var(--comic-coral);
+  color: var(--comic-surface);
 }
 
 .display-title {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.8vw, 2.85rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--ink-primary);
+  font-size: clamp(1.95rem, 3.8vw, 2.75rem);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  color: var(--comic-ink);
 }
 
 .section-title {
   margin: 0 0 12px;
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  color: var(--ink-primary);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  line-height: 1.24;
+  color: var(--comic-ink);
 }
 
 .lead-copy {
-  margin: 0 0 28px;
-  font-size: 1.0625rem;
-  color: var(--ink-secondary);
+  margin: 0 0 22px;
+  font-size: 1.02rem;
+  color: var(--comic-ink-soft);
   max-width: 58ch;
 }
 
-.surface-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+.comic-panel {
+  background-color: var(--comic-surface);
+  border: var(--border-ink);
   border-radius: var(--radius-lg);
-  padding: 28px;
-  box-shadow: var(--shadow-card);
+  padding: 26px;
+  box-shadow: var(--shadow-panel);
 }
 
 .btn {
@@ -174,45 +203,54 @@ body {
   min-width: 44px;
   padding: 12px 22px;
   border-radius: var(--radius-md);
-  border: 1px solid transparent;
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 600;
+  border: var(--border-ink);
+  box-shadow: var(--shadow-btn);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
 }
 
 .btn:focus-visible,
 .option-card:focus-visible,
 .text-input:focus-visible,
 .brand-mark:focus-visible {
-  outline: 3px solid rgba(15, 118, 110, 0.35);
-  outline-offset: 2px;
+  outline: 3px solid var(--comic-ink);
+  outline-offset: 3px;
 }
 
 .btn-primary {
-  background-color: var(--accent-primary);
-  color: #ffffff;
+  background-color: var(--comic-yellow);
+  color: var(--comic-ink);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--accent-primary-hover);
-  transform: translateY(-1px);
+  background-color: var(--comic-yellow-hover);
+  transform: translate(1px, 1px);
+  box-shadow: 3px 3px 0 var(--comic-ink);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--comic-ink);
 }
 
 .btn-primary:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
+  box-shadow: 2px 2px 0 var(--comic-ink);
 }
 
 .btn-secondary {
-  background-color: var(--bg-surface);
-  color: var(--ink-primary);
-  border-color: var(--border-strong);
+  background-color: var(--comic-surface);
+  color: var(--comic-ink);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: var(--bg-muted);
+  background-color: var(--comic-muted);
+  transform: translate(1px, 1px);
+  box-shadow: 3px 3px 0 var(--comic-ink);
 }
 
 .actions-row {
@@ -224,9 +262,11 @@ body {
 }
 
 .footer-bar {
-  border-top: 1px solid var(--border-subtle);
-  padding: 18px 20px;
+  border-top: var(--border-ink);
+  background-color: var(--comic-surface);
+  padding: 16px 20px;
   text-align: center;
-  font-size: 0.8125rem;
-  color: var(--ink-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--comic-ink-soft);
 }

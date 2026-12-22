@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { validateLeadForm } from '../lib/scoring';
+import { ComicMascot } from './ComicMascot';
 
 interface LeadFormProps {
   readonly initialName: string;
@@ -49,10 +50,17 @@ function TextField(props: TextFieldProps) {
 function LeadFormIntro() {
   return (
     <>
-      <p className="eyebrow tabular-nums">8 dari 8 Pertanyaan Selesai</p>
-      <h1 id="lead-heading" className="section-title">
-        Satu langkah lagi untuk melihat hasil gaya belajarmu
-      </h1>
+      <div className="dialog-stage">
+        <ComicMascot mood="secret" size={108} />
+        <div className="speech-bubble speech-bubble--tinted">
+          <p className="panel-tag panel-tag--coral tabular-nums">
+            Plot Twist • 8 dari 8 Selesai
+          </p>
+          <h1 id="lead-heading" className="section-title">
+            Hasilmu sudah di amplop! Tulis nama &amp; email dulu ya.
+          </h1>
+        </div>
+      </div>
       <p className="demo-notice">
         <strong>Catatan mode demo:</strong> Nama dan email ini bersifat dummy—hanya
         dipakai untuk menampilkan sapaan personal di halaman hasil dan tidak
@@ -79,7 +87,7 @@ export function LeadForm({ initialName, initialEmail, onBack, onSubmit }: LeadFo
   }
 
   return (
-    <section className="surface-card" aria-labelledby="lead-heading">
+    <section className="comic-panel" aria-labelledby="lead-heading">
       <LeadFormIntro />
       <form onSubmit={handleSubmit} noValidate>
         <div className="form-stack">

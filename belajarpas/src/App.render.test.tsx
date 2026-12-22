@@ -7,15 +7,17 @@ import { QuizQuestionView } from './components/QuizQuestionView';
 import { LeadForm } from './components/LeadForm';
 import { ResultView } from './components/ResultView';
 
-describe('BelajarPas rendered DOM contracts', () => {
-  it('renders intro with 8-question metadata and start button', () => {
+describe('BelajarPas comic-strip DOM contracts', () => {
+  it('renders 4-panel comic intro with start CTA and decorative mascot hidden from screen readers', () => {
     const html = renderToStaticMarkup(<QuizIntro onStart={() => undefined} />);
     expect(html).toContain('Mulai Kuis Sekarang');
+    expect(html).toContain('PANEL 01');
+    expect(html).toContain('PANEL 04');
+    expect(html).toContain('aria-hidden="true"');
     expect(html).toContain('tabular-nums');
-    expect(html).toContain('8');
   });
 
-  it('renders question view with progressbar, radiogroup, and disabled next when unselected', () => {
+  it('renders comic speech-bubble question with progressbar, radiogroup, and disabled next when unselected', () => {
     const html = renderToStaticMarkup(
       <QuizQuestionView
         question={QUIZ_QUESTIONS[0]}
@@ -29,11 +31,12 @@ describe('BelajarPas rendered DOM contracts', () => {
     );
     expect(html).toContain('role="progressbar"');
     expect(html).toContain('role="radiogroup"');
-    expect(html).toContain('Pertanyaan <strong>1</strong> dari <strong>8</strong>');
+    expect(html).toContain('PANEL <strong>01</strong> / <strong>08</strong>');
+    expect(html).toContain('speech-bubble');
     expect(html).toContain('disabled=""');
   });
 
-  it('renders lead form with explicit labels matching input IDs and demo notice', () => {
+  it('renders plot-twist lead form with explicit labels matching input IDs and demo notice', () => {
     const html = renderToStaticMarkup(
       <LeadForm
         initialName=""
@@ -49,7 +52,7 @@ describe('BelajarPas rendered DOM contracts', () => {
     expect(html).toContain('Catatan mode demo');
   });
 
-  it('renders personalized result with score breakdown and 4 practical tips', () => {
+  it('renders personalized comic result with score breakdown and 4 tip panels', () => {
     const answers: QuizAnswers = {
       1: 'auditori',
       2: 'auditori',
@@ -72,6 +75,7 @@ describe('BelajarPas rendered DOM contracts', () => {
     expect(html).toContain('Halo, Raka Pratama!');
     expect(html).toContain('Gaya Belajarmu: Auditori');
     expect(html).toContain('63%');
-    expect(html).toContain('4 tips belajar untuk tipe Auditori');
+    expect(html).toContain('TIP 01');
+    expect(html).toContain('TIP 04');
   });
 });

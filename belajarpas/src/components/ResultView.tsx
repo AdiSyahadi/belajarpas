@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { LEARNING_PROFILES, type LearningStyleProfile } from '../data/quizData';
 import type { QuizResult, StyleScoreItem } from '../lib/scoring';
+import { ComicMascot } from './ComicMascot';
 
 interface ResultViewProps {
   readonly userName: string;
@@ -11,8 +12,8 @@ interface ResultViewProps {
 
 function ScoreBreakdown({ items }: { readonly items: readonly StyleScoreItem[] }) {
   return (
-    <article className="surface-card" aria-labelledby="breakdown-heading">
-      <p className="eyebrow">Ringkasan Skor</p>
+    <article className="comic-panel" aria-labelledby="breakdown-heading">
+      <p className="panel-tag">Panel Skor</p>
       <h2 id="breakdown-heading" className="section-title">
         Komposisi 3 gaya belajarmu
       </h2>
@@ -20,7 +21,7 @@ function ScoreBreakdown({ items }: { readonly items: readonly StyleScoreItem[] }
         {items.map((item) => (
           <div key={item.style}>
             <div className="breakdown-head tabular-nums">
-              <strong>{item.title}</strong>
+              <span>{item.title}</span>
               <span>
                 {item.count} dari 8 soal ({item.percentage}%)
               </span>
@@ -40,14 +41,17 @@ function ScoreBreakdown({ items }: { readonly items: readonly StyleScoreItem[] }
 
 function TipsCard({ profile }: { readonly profile: LearningStyleProfile }) {
   return (
-    <section className="surface-card" aria-labelledby="tips-heading">
-      <p className="eyebrow">Rekomendasi Praktis</p>
+    <section className="comic-panel" aria-labelledby="tips-heading">
+      <p className="panel-tag">Panel Aksi</p>
       <h2 id="tips-heading" className="section-title">
         4 tips belajar untuk tipe {profile.title}
       </h2>
-      <ol className="tips-list">
-        {profile.tips.map((tip) => (
-          <li key={tip}>{tip}</li>
+      <ol className="tips-grid">
+        {profile.tips.map((tip, index) => (
+          <li key={tip} className="tip-card">
+            <span className="strip-num tabular-nums">TIP 0{index + 1}</span>
+            <span>{tip}</span>
+          </li>
         ))}
       </ol>
       <div className="study-format-box">
@@ -57,12 +61,7 @@ function TipsCard({ profile }: { readonly profile: LearningStyleProfile }) {
   );
 }
 
-export function ResultView({
-  userName,
-  userEmail,
-  result,
-  onRestart,
-}: ResultViewProps) {
+export function ResultView({ userName, userEmail, result, onRestart }: ResultViewProps) {
   const [copied, setCopied] = useState(false);
   const { primaryProfile, isCombined, tiedStyles, breakdown } = result;
   const tiedLabels = tiedStyles.map((s) => LEARNING_PROFILES[s].title).join(' & ');
@@ -78,13 +77,20 @@ export function ResultView({
 
   return (
     <div className="result-stack">
-      <section className="surface-card result-hero" aria-labelledby="result-heading">
-        <p className="result-greeting">Halo, {userName}!</p>
-        <h1 id="result-heading" className="display-title">
-          Gaya Belajarmu: {primaryProfile.title}
-        </h1>
-        <p className="result-tagline">{primaryProfile.tagline}</p>
-
+      <section
+        className={`comic-panel result-hero--${primaryProfile.style}`}
+        aria-labelledby="result-heading"
+      >
+        <div className="dialog-stage">
+          <ComicMascot mood={primaryProfile.style} size={114} />
+          <div className="speech-bubble">
+            <p className="result-greeting">Halo, {userName}!</p>
+            <h1 id="result-heading" className="display-title">
+              Gaya Belajarmu: {primaryProfile.title}
+            </h1>
+            <p className="lead-copy">{primaryProfile.summary}</p>
+          </div>
+        </div>
         {isCombined && (
           <p className="combined-note">
             <strong>Profil Kombinasi:</strong> Skormu seimbang antara{' '}
@@ -93,9 +99,7 @@ export function ResultView({
             bisa memadukan tips keduanya.
           </p>
         )}
-
-        <p className="lead-copy">{primaryProfile.summary}</p>
-        <p className="step-desc">
+        <p className="result-email-note">
           Ringkasan demo disiapkan untuk: <strong>{userEmail}</strong>
         </p>
       </section>

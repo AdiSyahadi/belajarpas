@@ -1,76 +1,87 @@
+import { ComicMascot, type MascotMood } from './ComicMascot';
+
 interface QuizIntroProps {
   readonly onStart: () => void;
 }
 
-function HowItWorksCard() {
+interface StripPanel {
+  readonly code: string;
+  readonly tone: 'mint' | 'peach' | 'periwinkle' | 'yellow';
+  readonly mood: MascotMood;
+  readonly caption: string;
+}
+
+const INTRO_STRIP: readonly StripPanel[] = [
+  {
+    code: 'PANEL 01',
+    tone: 'mint',
+    mood: 'confused',
+    caption: 'Jam 21.00: Niat belajar 1 bab serius buat ujian besok.',
+  },
+  {
+    code: 'PANEL 02',
+    tone: 'peach',
+    mood: 'thinking',
+    caption: 'Jam 23.30: Sudah baca 4 kali, yang nempel cuma nama babnya.',
+  },
+  {
+    code: 'PANEL 03',
+    tone: 'periwinkle',
+    mood: 'visual',
+    caption: 'Bukan otaknya yang buffering—cara belajarnya aja belum pas.',
+  },
+  {
+    code: 'PANEL 04',
+    tone: 'yellow',
+    mood: 'kinestetik',
+    caption: 'Plot twist: 8 soal singkat ini langsung tunjukin gaya belajarmu!',
+  },
+];
+
+function FourPanelStrip() {
   return (
-    <aside className="surface-card" aria-label="Alur pengerjaan kuis">
-      <p className="eyebrow">Cara Kerja</p>
-      <h2 className="section-title">Tiga langkah ringkas</h2>
-      <ol className="steps-list">
-        <li>
-          <span className="step-num tabular-nums">01</span>
-          <div>
-            <p className="step-title">Jawab 8 situasi belajar</p>
-            <p className="step-desc">
-              Pilih kebiasaan yang paling menggambarkan dirimu di kelas maupun saat belajar mandiri.
-            </p>
-          </div>
-        </li>
-        <li>
-          <span className="step-num tabular-nums">02</span>
-          <div>
-            <p className="step-title">Isi nama &amp; email (demo)</p>
-            <p className="step-desc">
-              Cukup untuk menampilkan hasil personal di layar—tanpa pendaftaran akun atau database.
-            </p>
-          </div>
-        </li>
-        <li>
-          <span className="step-num tabular-nums">03</span>
-          <div>
-            <p className="step-title">Dapatkan profil &amp; tips belajar</p>
-            <p className="step-desc">
-              Lihat persentase ketiga gaya belajar plus 4 langkah belajar yang paling efektif untukmu.
-            </p>
-          </div>
-        </li>
-      </ol>
-    </aside>
+    <div className="strip-grid" aria-label="Komik strip pengantar BelajarPas">
+      {INTRO_STRIP.map((panel) => (
+        <article key={panel.code} className={`strip-cell strip-cell--${panel.tone}`}>
+          <span className="strip-num tabular-nums">{panel.code}</span>
+          <ComicMascot mood={panel.mood} size={92} />
+          <p className="strip-caption">{panel.caption}</p>
+        </article>
+      ))}
+    </div>
   );
 }
 
 export function QuizIntro({ onStart }: QuizIntroProps) {
   return (
-    <section className="intro-grid" aria-labelledby="intro-heading">
-      <div>
-        <p className="eyebrow">Kuis Gaya Belajar • SMA &amp; Mahasiswa</p>
-        <h1 id="intro-heading" className="display-title">
-          Belajar lebih cepat nyambung saat caranya cocok dengan otakmu.
-        </h1>
-        <p className="lead-copy">
-          Sering merasa sudah belajar berjam-jam tapi materi tetap susah nempel?
-          Jawab 8 situasi belajar sehari-hari untuk mengetahui apakah kamu lebih
-          dominan Visual, Auditori, atau Kinestetik—lengkap dengan tips praktis
-          yang bisa langsung dipakai hari ini.
-        </p>
-
-        <button type="button" className="btn btn-primary" onClick={onStart}>
-          Mulai Kuis Sekarang
-        </button>
-
-        <div className="meta-strip">
-          <span className="meta-item tabular-nums">
-            <strong>8</strong> pertanyaan singkat
-          </span>
-          <span className="meta-item tabular-nums">
-            Estimasi <strong>2 menit</strong>
-          </span>
-          <span className="meta-item">Tanpa login &amp; gratis</span>
+    <section className="intro-layout" aria-labelledby="intro-heading">
+      <div className="intro-hero">
+        <div>
+          <p className="panel-tag">Edisi SMA &amp; Mahasiswa</p>
+          <h1 id="intro-heading" className="display-title">
+            Belajar lebih nyambung saat caranya cocok dengan otakmu.
+          </h1>
+          <p className="lead-copy">
+            Jawab 8 situasi belajar sehari-hari untuk tahu apakah kamu dominan
+            Visual, Auditori, atau Kinestetik—lengkap dengan tips praktis yang
+            bisa langsung dicoba hari ini.
+          </p>
+          <button type="button" className="btn btn-primary" onClick={onStart}>
+            Mulai Kuis Sekarang
+          </button>
+          <div className="meta-strip">
+            <span className="tabular-nums">
+              <strong>8</strong> panel pertanyaan
+            </span>
+            <span className="tabular-nums">
+              Cuma <strong>2 menit</strong>
+            </span>
+            <span>Tanpa login &amp; gratis</span>
+          </div>
         </div>
+        <ComicMascot mood="visual" size={142} />
       </div>
-
-      <HowItWorksCard />
+      <FourPanelStrip />
     </section>
   );
 }
