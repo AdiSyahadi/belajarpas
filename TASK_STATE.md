@@ -2,17 +2,17 @@
 
 ## 1. ACTIVE RUNTIME
 - **Active Branch**: `main`
-- **Current Head**: Commit `cd2bc63`
-- **Safety Checkpoint**: Commit `cd2bc63`
-- **Active Ticket**: `BELAJARPAS-3B-LANDING-PAGE`
-- **Status**: `VERIFYING_3B_LANDING_PAGE`
+- **Current Head**: Commit `7f89022`
+- **Safety Checkpoint**: Commit `7f89022`
+- **Active Ticket**: `BELAJARPAS-OG-FAVICON`
+- **Status**: `VERIFYING_OG_AND_FAVICON`
 - **Touchpoint Whitelist** (Max 8 files):
-  - `belajarpas/src/data/landingData.ts`
-  - `belajarpas/src/components/LandingPage.tsx`
-  - `belajarpas/src/styles/landing.css`
-  - `belajarpas/src/styles/app.css`
-  - `belajarpas/src/App.tsx`
-  - `belajarpas/src/App.render.test.tsx`
+  - `belajarpas/index.html`
+  - `belajarpas/public/favicon.svg`
+  - `belajarpas/public/favicon.png`
+  - `belajarpas/public/apple-touch-icon.png`
+  - `belajarpas/public/og-image.png`
+  - `.gitignore`
   - `TASK_STATE.md`
 
 ---
@@ -27,10 +27,9 @@
 ---
 
 ## 3. DISCRETE STEP LEDGER
-- [x] Build 3B+ comic-strip Landing Page (Hero, 4-panel Pain Strip, Benefits + 3 Profiles, 3-Step Flow, Closing CTA).
-- [x] Wire `/` -> Landing Page, `?mode=quiz` -> Direct Quiz 3A, `?share=1` -> Friend Result Detail.
-- [ ] Run typecheck, unit/DOM tests, build, staged audits, and push to GitHub Pages.
-- [ ] Deliver written Bagian 3B plan ready for `.docx`.
+- [x] Generate comic-strip `favicon.svg`, `favicon.png`, `apple-touch-icon.png`, and `og-image.png` (1200x630, 53.9 KB).
+- [x] Add Open Graph (absolute HTTPS URL for WhatsApp), Twitter Card, and favicon links to `index.html`.
+- [ ] Run build, tests, verify `dist/` assets, run staged guardrail audits, commit & push to GitHub Pages.
 
 ---
 
@@ -38,3 +37,4 @@
 - `c0db0e4` / `a031ee2` — BelajarPas 3A v1 + Tahilalats-inspired comic-strip UI redesign.
 - `8f7492d` / `e250e2a` — Mobile-first touch craft skill, thumb-zone dock, and grid blowout fix.
 - `2a49574` / `cd2bc63` — Story card PNG generator, shareable detail URL, UX order & copy polish.
+- `7f89022` — Built 3B+ comic-strip Landing Page connected to 3A quiz (`/` & `?mode=quiz`).

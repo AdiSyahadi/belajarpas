@@ -7,8 +7,9 @@ build/
 out/
 *.tsbuildinfo
 
-# Local Test Brief Documents (Never push to public GitHub)
+# Local Test Brief & Personal Answer Drafts (Never push to public GitHub)
 *.docx
+JAWABAN_*.txt
 
 # Environment & Local Secrets
 .env

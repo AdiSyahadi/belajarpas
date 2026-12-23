@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="9" y="9" width="48" height="48" rx="12" fill="#18181B" />
+  <rect x="5" y="5" width="48" height="48" rx="12" fill="#FFE156" stroke="#18181B" stroke-width="4.5" />
+  <text
+    x="29"
+    y="39"
+    text-anchor="middle"
+    font-family="Fredoka, Arial Rounded MT Bold, Segoe UI, sans-serif"
+    font-size="30"
+    font-weight="700"
+    fill="#18181B"
+  >B</text>
+</svg>
